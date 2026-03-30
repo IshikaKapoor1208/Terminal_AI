@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { PageLoader } from "@/components/ui/PageLoader";
+import { Navbar } from "@/components/ui/Navbar";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 
 import "./globals.css";
@@ -19,8 +21,10 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <SmoothScrollProvider>
+          <PageLoader />
+          <Navbar />
           <CustomCursor />
-          {children}
+          <main className="pt-20">{children}</main>
         </SmoothScrollProvider>
       </body>
     </html>
